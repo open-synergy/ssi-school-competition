@@ -1,0 +1,408 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code is generated
+# per replay and aliases never carry over. Competitions of other scenarios
+# stay alive, so the scenarios assert only on their own records.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SCOMP Grade Type"
+        code: "EVAL: 'SCOMPGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SCOMP School"
+        code: "EVAL: 'SCOMPSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SCOMP Academic Year"
+        code: "EVAL: 'SCOMPAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SCOMP Term"
+        code: "EVAL: 'SCOMPTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SCOMP Grade"
+        code: "EVAL: 'SCOMPGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create class X"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_x"
+      values:
+        name: "SCOMP Class X"
+        code: "EVAL: 'SCOMPCX%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create class Y"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_y"
+      values:
+        name: "SCOMP Class Y"
+        code: "EVAL: 'SCOMPCY%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create the homeroom of class X"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_x"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+
+    - step: "Create the homeroom of class Y"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_y"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_y.id"
+
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact"
+      values:
+        name: "SCOMP Student Contact"
+
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "SCOMP Student"
+        code: "EVAL: 'SCOMPST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of the student in class X"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Put the open enrollment in the homeroom of class X"
+      action: "write"
+      target: "enrollment"
+      values:
+        homeroom_id: "REC: homeroom_x.id"
+
+    - step: "Create the competition level"
+      action: "create"
+      model: "school_competition_level"
+      save_as: "level"
+      values:
+        name: "SCOMP Level"
+        code: "EVAL: 'SCOMPLV%d' % env['school_competition_level'].search_count([])"
+
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "SCOMP Cancel Reason"
+        code: "EVAL: 'SCOMPCR%d' % env['base.cancel_reason'].search_count([])"
+
+scenarios:
+  - name: "Competition - Participant line and frozen homeroom"
+    steps:
+      - step: "Create the draft competition"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-03
+          location: "SCOMP Hall"
+
+      - step: "The new competition is a draft without a document number"
+        action: "assert"
+        target: "competition"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          name:
+            type: "value"
+            expected: "/"
+          talent_type:
+            type: "value"
+            expected: "academic"
+
+      - step: "Add the participant with a result and a rank"
+        action: "create"
+        model: "school_competition_participant"
+        save_as: "participant"
+        values:
+          competition_id: "REC: competition.id"
+          student_id: "REC: student.id"
+          result: "Gold Medal"
+          rank: 1
+          certificate_filename: "certificate.txt"
+
+      - step: "The homeroom is taken from the active enrollment"
+        action: "assert"
+        target: "participant"
+        asserts:
+          homeroom_id:
+            type: "m2o"
+            expected: "REC: homeroom_x"
+          result:
+            type: "value"
+            expected: "Gold Medal"
+          rank:
+            type: "value"
+            expected: 1
+
+      - step: "Move the enrollment to the homeroom of class Y"
+        action: "write"
+        target: "enrollment"
+        values:
+          homeroom_id: "REC: homeroom_y.id"
+
+      - step: "The homeroom of the participant stays frozen"
+        action: "assert"
+        target: "participant"
+        asserts:
+          homeroom_id:
+            type: "m2o"
+            expected: "REC: homeroom_x"
+
+  - name: "Competition - Constraints"
+    steps:
+      - step: "An end date before the start date is rejected"
+        action: "create"
+        model: "school_competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "non_academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-10
+          date_end: 2026-08-01
+        expect_error:
+          type: "ValidationError"
+          message_contains: "End Date is before Start Date"
+
+      - step: "Create the draft competition"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "non_academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-01
+
+      - step: "Confirming a competition without participant is rejected"
+        action: "call"
+        target: "competition"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "no participant"
+
+      - step: "Add the participant"
+        action: "create"
+        model: "school_competition_participant"
+        save_as: "participant"
+        values:
+          competition_id: "REC: competition.id"
+          student_id: "REC: student.id"
+
+      - step: "The same student twice in one competition is rejected"
+        action: "create"
+        model: "school_competition_participant"
+        values:
+          competition_id: "REC: competition.id"
+          student_id: "REC: student.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already takes part"
+
+  - name: "Competition - Confirm, approve and done"
+    steps:
+      - step: "Create the draft competition with a participant"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student.id"
+                result: "Finalist"
+
+      - step: "Confirm the competition"
+        action: "call"
+        target: "competition"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the competition, which finishes it"
+        action: "call"
+        target: "competition"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The document number is generated when the competition is done"
+        action: "assert"
+        target: "competition"
+        asserts:
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "SC/"
+
+  - name: "Competition - Reject, restart and cancel"
+    steps:
+      - step: "Create the draft competition with a participant"
+        action: "create"
+        model: "school_competition"
+        save_as: "competition"
+        values:
+          school_id: "REC: school.id"
+          talent_type: "academic"
+          level_id: "REC: level.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-02
+          participant_ids:
+            - - 0
+              - 0
+              - student_id: "REC: student.id"
+
+      - step: "Confirm the competition"
+        action: "call"
+        target: "competition"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Reject the competition"
+        action: "call"
+        target: "competition"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+
+      - step: "Restart the rejected competition"
+        action: "call"
+        target: "competition"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Cancel the restarted competition"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "competition"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Restart the cancelled competition"
+        action: "call"
+        target: "competition"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"

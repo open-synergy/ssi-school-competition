@@ -1,0 +1,53 @@
+# Competition level master data: shipped data, create, sequence, archive.
+options:
+  auto_refresh: true
+
+scenarios:
+  - name: "Competition Level - Shipped data and CRUD"
+    steps:
+      - step: "The five levels shipped as data exist"
+        action: "search"
+        model: "school_competition_level"
+        domain:
+          - ["code", "in", ["SCHOOL", "CITY", "PROVINCE", "NATIONAL", "INTERNATIONAL"]]
+        save_as: "shipped_levels"
+        expect_count: 5
+
+      - step: "Create a level"
+        action: "create"
+        model: "school_competition_level"
+        save_as: "level"
+        values:
+          name: "SCL Test Level"
+          code: "EVAL: 'SCLTL%d' % env['school_competition_level'].search_count([])"
+
+      - step: "A new level gets the default sequence"
+        action: "assert"
+        target: "level"
+        asserts:
+          sequence:
+            type: "value"
+            expected: 10
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Write the sequence of the level"
+        action: "write"
+        target: "level"
+        values:
+          sequence: 99
+        asserts:
+          sequence:
+            type: "value"
+            expected: 99
+
+      - step: "Archive the level"
+        action: "write"
+        target: "level"
+        values:
+          active: false
+        asserts:
+          active:
+            type: "value"
+            expected: false
