@@ -1,0 +1,932 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_competition
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_competition
+#: code:addons/ssi_school_competition/models/school_competition.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm competition\n"
+"Database ID: %s\n"
+"Problem: The competition has no participant\n"
+"Solution: Add at least one participant before confirming the competition\n"
+msgstr ""
+
+#. module: ssi_school_competition
+#: code:addons/ssi_school_competition/models/school_competition.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set competition dates\n"
+"Database ID: %s\n"
+"Problem: End Date is before Start Date\n"
+"Solution: Set an End Date that is the same as or later than the Start Date\n"
+msgstr ""
+
+#. module: ssi_school_competition
+#: code:addons/ssi_school_competition/models/school_competition_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set competition participant\n"
+"Database ID: %s\n"
+"Problem: Student '%s' already takes part in this competition\n"
+"Solution: Remove the duplicate participant line\n"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__name
+msgid "# Document"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__talent_type__academic
+msgid "Academic"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__academic_year_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_view_search
+msgid "Academic Year"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__academic_year_id
+msgid "Academic year in which the competition takes place. Optional."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__result
+msgid "Achievement"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__result
+msgid ""
+"Achievement of the student in the competition, e.g. Gold Medal or Finalist."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__active
+msgid "Active"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__active_approval_ids
+msgid "Active Approvals"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__active_approver_partner_ids
+msgid "Active Partners"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__active_approver_user_ids
+msgid "Active Users"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_state
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__notes
+msgid "Additional remarks about the participation."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:res.groups,name:ssi_school_competition.school_competition_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__approval_template_id
+msgid "Approval Configuration"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__approval_template_id
+msgid "Approval Template"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__approval_ids
+msgid "Approvals"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__approved
+msgid "Approved"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__approve_ok
+msgid "Can Approve"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__cancel_ok
+msgid "Can Cancel"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__confirm_ok
+msgid "Can Confirm"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__done_ok
+msgid "Can Finished"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__reject_ok
+msgid "Can Reject"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__restart_ok
+msgid "Can Restart"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__cancel_reason_id
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__certificate
+msgid "Certificate"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__certificate_filename
+msgid "Certificate Filename"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:school_competition_level,name:ssi_school_competition.school_competition_level_city
+msgid "City"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__code
+msgid "Code"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__company_id
+#: model:res.groups,name:ssi_school_competition.school_competition_company_group
+msgid "Company"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__company_partner_id
+msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:res.groups,name:ssi_school_competition.school_competition_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__company_id
+msgid "Company the competition belongs to."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__competition_id
+#: model:ir.ui.menu,name:ssi_school_competition.menu_competition_configuration
+msgid "Competition"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.module.category,name:ssi_school_competition.school_competition_configurator_module_category
+msgid "Competition - Configurator"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:res.groups,name:ssi_school_competition.school_competition_level_group
+msgid "Competition Level"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.actions.act_window,name:ssi_school_competition.school_competition_level_action
+#: model:ir.ui.menu,name:ssi_school_competition.school_competition_level_menu
+msgid "Competition Levels"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__competition_id
+msgid "Competition this participant belongs to."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.actions.act_window,name:ssi_school_competition.school_competition_action
+#: model:ir.ui.menu,name:ssi_school_competition.school_competition_menu
+msgid "Competitions"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__create_uid
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__create_uid
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__create_date
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__create_date
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__display_name
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__display_name
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__sequence
+msgid "Display order of the level. Lower values appear first in the list."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__state__done
+msgid "Done"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__date_end
+msgid "End Date"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__certificate_filename
+msgid "File name of the certificate."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__rank
+msgid "Final rank of the student in the competition."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__date_start
+msgid "First day of the competition."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_level_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__homeroom_id
+msgid "Homeroom"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__homeroom_id
+msgid ""
+"Homeroom of the active enrollment of the student, frozen when the student is"
+" chosen. A later change of class does not alter it."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__id
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__id
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__message_needaction
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__message_unread
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__message_needaction
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__message_has_error
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:school_competition_level,name:ssi_school_competition.school_competition_level_international
+msgid "International"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition____last_update
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level____last_update
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__write_uid
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__write_uid
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__write_date
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__write_date
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__date_end
+msgid "Last day of the competition. It cannot be before the start date."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__level_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_view_search
+msgid "Level"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__level_id
+msgid ""
+"Level at which the competition is held, e.g. city, province or national."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__location
+msgid "Location"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_ids
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__name
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_level_view_search
+msgid "Name"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:school_competition_level,name:ssi_school_competition.school_competition_level_national
+msgid "National"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__need_validation
+msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__next_approval_ids
+msgid "Next Approvals"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__talent_type__non_academic
+msgid "Non-Academic"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__note
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__note
+msgid "Note"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__notes
+msgid "Notes"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__organizer_partner_id
+msgid "Organizer"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__participant_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_view_form
+msgid "Participants"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__organizer_partner_id
+msgid "Partner that organizes the competition."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__location
+msgid "Place where the competition is held."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__policy_template_id
+msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:school_competition_level,name:ssi_school_competition.school_competition_level_province
+msgid "Province"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__rank
+msgid "Rank"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__rejected
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__state__reject
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__certificate
+msgid "Scan of the certificate earned by the student."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__school_id
+#: model:school_competition_level,name:ssi_school_competition.school_competition_level_school
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_view_search
+msgid "School"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model,name:ssi_school_competition.model_school_competition
+#: model:ir.module.category,name:ssi_school_competition.school_competition_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_competition.school_competition_workflow_module_category
+msgid "School Competition"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model,name:ssi_school_competition.model_school_competition_level
+msgid "School Competition Level"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model,name:ssi_school_competition.model_school_competition_participant
+msgid "School Competition Participant"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__school_id
+msgid "School whose students take part in the competition."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__date_start
+msgid "Start Date"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__state
+msgid "State"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__activity_state
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_participant__student_id
+msgid "Student"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_participant__student_id
+msgid "Student taking part in the competition."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__participant_ids
+msgid ""
+"Students taking part in the competition, each with the result, rank and "
+"certificate. They can only be changed while the competition is in draft."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__talent_type
+#: model_terms:ir.ui.view,arch_db:ssi_school_competition.school_competition_view_search
+msgid "Talent Type"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_unread
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:res.groups,name:ssi_school_competition.school_competition_user_group
+msgid "User"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:res.groups,name:ssi_school_competition.school_competition_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:res.groups,name:ssi_school_competition.school_competition_viewer_group
+msgid "Viewer"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields.selection,name:ssi_school_competition.selection__school_competition__state__confirm
+msgid "Waiting for Approval"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_competition.field_school_competition_level__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__website_message_ids
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition_level__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__talent_type
+msgid "Whether the competition measures an academic or a non-academic talent."
+msgstr ""
+
+#. module: ssi_school_competition
+#: model:ir.model.fields,help:ssi_school_competition.field_school_competition__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
