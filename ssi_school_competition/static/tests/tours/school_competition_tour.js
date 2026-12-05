@@ -41,12 +41,13 @@ odoo.define("ssi_school_competition.school_competition_tour", function (require)
         ];
     }
 
-    // Opens the record identified by its unique Location marker.
-    function openRecord(location) {
+    // Opens the record identified by its unique marker, stored in the
+    // document number (display name), which the list always shows.
+    function openRecord(marker) {
         return [
             {
                 content: "Open the record",
-                trigger: ".o_data_row:contains(" + location + ") .o_data_cell:first",
+                trigger: ".o_data_row:contains(" + marker + ") .o_data_cell:first",
                 extra_trigger: ".o_list_view",
             },
             {

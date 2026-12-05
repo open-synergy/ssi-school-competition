@@ -102,14 +102,16 @@ class TestUiSchoolCompetition(HttpSavepointCase):
     def _create_competition(cls, location, suffix):
         """Create a draft competition with one participant.
 
-        :param location: unique marker stored in the Location field,
-            used by the tours to find the list row.
+        :param location: unique marker stored in the Location field and
+            in the document number, which is the list column the tours
+            anchor the row on.
         :param suffix: short unique code suffix for the student.
         :return: the created ``school_competition`` record.
         """
         student = cls._create_student(suffix, cls.school, suffix)
         return cls.env["school_competition"].create(
             {
+                "name": location,
                 "school_id": cls.school.id,
                 "talent_type": "academic",
                 "level_id": cls.level.id,
