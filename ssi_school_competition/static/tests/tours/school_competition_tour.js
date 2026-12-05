@@ -42,7 +42,8 @@ odoo.define("ssi_school_competition.school_competition_tour", function (require)
     }
 
     // Opens the record identified by its unique marker, stored in the
-    // document number (display name), which the list always shows.
+    // document number (display name); the delete tour uses the Level
+    // column instead, because its document number must stay "/".
     function openRecord(marker) {
         return [
             {

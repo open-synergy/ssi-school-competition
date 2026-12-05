@@ -59,7 +59,14 @@ class TestUiSchoolCompetition(HttpSavepointCase):
 
         # 02-edit.md / 03-delete.md -- draft competitions.
         cls.competition_edit = cls._create_competition("TOUR-SC-EDIT", "ED")
-        cls.competition_delete = cls._create_competition("TOUR-SC-DELETE", "DL")
+        # The delete tour needs the document number to stay "/", so its
+        # row marker is carried by a dedicated level shown in the list.
+        level_delete = cls.env["school_competition_level"].create(
+            {"name": "TOUR-SC-DELETE", "code": "TOURSCDLV"}
+        )
+        cls.competition_delete = cls._create_competition(
+            "TOUR-SC-DELETE", "DL", level=level_delete, set_name=False
+        )
 
         # 04-confirm.md -- draft competition to confirm.
         cls.competition_confirm = cls._create_competition("TOUR-SC-CONFIRM", "CO")
@@ -99,22 +106,27 @@ class TestUiSchoolCompetition(HttpSavepointCase):
         )
 
     @classmethod
-    def _create_competition(cls, location, suffix):
+    def _create_competition(cls, location, suffix, level=None, set_name=True):
         """Create a draft competition with one participant.
 
         :param location: unique marker stored in the Location field and
             in the document number, which is the list column the tours
             anchor the row on.
         :param suffix: short unique code suffix for the student.
+        :param level: ``school_competition_level`` record; defaults to
+            the shared tour level.
+        :param set_name: store the marker in the document number; keep
+            it False when the document number must stay ``/``.
         :return: the created ``school_competition`` record.
         """
         student = cls._create_student(suffix, cls.school, suffix)
+        values = {"name": location} if set_name else {}
         return cls.env["school_competition"].create(
             {
-                "name": location,
+                **values,
                 "school_id": cls.school.id,
                 "talent_type": "academic",
-                "level_id": cls.level.id,
+                "level_id": (level or cls.level).id,
                 "date_start": "2026-08-01",
                 "date_end": "2026-08-02",
                 "location": location,
