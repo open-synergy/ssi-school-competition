@@ -18,7 +18,8 @@ setup:
       model: "operating.unit"
       save_as: "ou_a"
       values:
-        name: "SCOU Operating Unit A"
+        name:
+          "EVAL: 'SCOU Operating Unit A %d' % env['operating.unit'].search_count([])"
         code: "EVAL: 'SCOUA%d' % env['operating.unit'].search_count([])"
         company_id: "REC: company.id"
         partner_id: "REC: ou_a_partner.id"
@@ -35,7 +36,8 @@ setup:
       model: "operating.unit"
       save_as: "ou_b"
       values:
-        name: "SCOU Operating Unit B"
+        name:
+          "EVAL: 'SCOU Operating Unit B %d' % env['operating.unit'].search_count([])"
         code: "EVAL: 'SCOUB%d' % env['operating.unit'].search_count([])"
         company_id: "REC: company.id"
         partner_id: "REC: ou_b_partner.id"
