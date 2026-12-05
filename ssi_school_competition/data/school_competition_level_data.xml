@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+<record id="school_competition_level_school" model="school_competition_level">
+    <field name="name">School</field>
+    <field name="code">SCHOOL</field>
+    <field name="sequence">10</field>
+</record>
+<record id="school_competition_level_city" model="school_competition_level">
+    <field name="name">City</field>
+    <field name="code">CITY</field>
+    <field name="sequence">20</field>
+</record>
+<record id="school_competition_level_province" model="school_competition_level">
+    <field name="name">Province</field>
+    <field name="code">PROVINCE</field>
+    <field name="sequence">30</field>
+</record>
+<record id="school_competition_level_national" model="school_competition_level">
+    <field name="name">National</field>
+    <field name="code">NATIONAL</field>
+    <field name="sequence">40</field>
+</record>
+<record id="school_competition_level_international" model="school_competition_level">
+    <field name="name">International</field>
+    <field name="code">INTERNATIONAL</field>
+    <field name="sequence">50</field>
+</record>
+</odoo>
