@@ -1,0 +1,170 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code and login is
+# generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create partner for Operating Unit A"
+      action: "create"
+      model: "res.partner"
+      save_as: "ou_a_partner"
+      values:
+        name: "SCOU Operating Unit A Partner"
+
+    - step: "Create Operating Unit A"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_a"
+      values:
+        name: "SCOU Operating Unit A"
+        code: "EVAL: 'SCOUA%d' % env['operating.unit'].search_count([])"
+        company_id: "REC: company.id"
+        partner_id: "REC: ou_a_partner.id"
+
+    - step: "Create partner for Operating Unit B"
+      action: "create"
+      model: "res.partner"
+      save_as: "ou_b_partner"
+      values:
+        name: "SCOU Operating Unit B Partner"
+
+    - step: "Create Operating Unit B"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_b"
+      values:
+        name: "SCOU Operating Unit B"
+        code: "EVAL: 'SCOUB%d' % env['operating.unit'].search_count([])"
+        company_id: "REC: company.id"
+        partner_id: "REC: ou_b_partner.id"
+
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SCOU Grade Type"
+        code: "EVAL: 'SCOUGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SCOU School"
+        code: "EVAL: 'SCOUSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the competition level"
+      action: "create"
+      model: "school_competition_level"
+      save_as: "level"
+      values:
+        name: "SCOU Level"
+        code: "EVAL: 'SCOULV%d' % env['school_competition_level'].search_count([])"
+
+    - step: "Create competition LA at Operating Unit A, owned by admin"
+      action: "create"
+      model: "school_competition"
+      save_as: "competition_a"
+      as_user: "base.user_admin"
+      values:
+        school_id: "REC: school.id"
+        talent_type: "academic"
+        level_id: "REC: level.id"
+        date_start: 2026-08-01
+        date_end: 2026-08-02
+        location: "SCOU Hall A"
+        operating_unit_id: "REC: ou_a.id"
+
+    - step: "Create competition LB at Operating Unit B, owned by admin"
+      action: "create"
+      model: "school_competition"
+      save_as: "competition_b"
+      as_user: "base.user_admin"
+      values:
+        school_id: "REC: school.id"
+        talent_type: "academic"
+        level_id: "REC: level.id"
+        date_start: 2026-08-01
+        date_end: 2026-08-02
+        location: "SCOU Hall B"
+        operating_unit_id: "REC: ou_b.id"
+
+scenarios:
+  - name: "Competition stores its Operating Unit"
+    steps:
+      - step: "Competition LA carries Operating Unit A"
+        action: "assert"
+        target: "competition_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Record rule restricts visibility to the user's own Operating Unit"
+    steps:
+      # The restricted user is deliberately NOT put in ``base.group_user``:
+      # the base module's internal user rule is scoped to it and would OR
+      # its own domain into the group rules of the user, masking the
+      # Operating Unit rule. Leaving it out makes the Operating Unit rule
+      # the only rule that can decide the assertions below. The Viewer
+      # group only grants the read access to the model.
+      - step: "Create a user restricted to Operating Unit A only"
+        action: "create"
+        model: "res.users"
+        save_as: "restricted_user"
+        values:
+          name: "SCOU Restricted User"
+          login:
+            "EVAL: 'scou_restricted_%d@example.com' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: ssi_school_competition.school_competition_viewer_group"
+                - "REF:
+                  ssi_school_competition_operating_unit.school_competition_operating_unit_group"
+          assigned_operating_unit_ids: [[6, 0, ["REC: ou_a.id"]]]
+
+      - step: "Restricted user searches for competition LB (Operating Unit B)"
+        action: "search"
+        model: "school_competition"
+        domain: [["id", "=", "REC: competition_b.id"]]
+        save_as: "search_b"
+        as_user: "restricted_user"
+        expect_count: 0
+
+      - step: "Restricted user searches for competition LA (Operating Unit A)"
+        action: "search"
+        model: "school_competition"
+        domain: [["id", "=", "REC: competition_a.id"]]
+        save_as: "search_a"
+        as_user: "restricted_user"
+        expect_count: 1
+
+  - name: "Company group implies the Operating Unit group"
+    steps:
+      - step: "Get the Company data ownership group"
+        action: "ref"
+        xml_id: "ssi_school_competition.school_competition_company_group"
+        save_as: "company_group"
+
+      - step: "Get the Operating Unit group"
+        action: "ref"
+        xml_id: "ssi_school_competition_operating_unit.school_competition_operating_unit_group"
+        save_as: "ou_group"
+
+      - step: "The Company group implies the Operating Unit group"
+        action: "assert"
+        target: "company_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: ou_group"
