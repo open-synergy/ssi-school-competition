@@ -22,6 +22,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_school_competition](ssi_school_competition/) | 14.0.1.0.1 |  | School Competition
+[ssi_school_competition_operating_unit](ssi_school_competition_operating_unit/) | 14.0.1.0.1 |  | School Competition + Operating Unit
 
 [//]: # (end addons)
 
